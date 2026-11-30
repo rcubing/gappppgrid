@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GAPPPPGRID — Competency Assessment &amp; Growth Model</title>
+  <meta name="description" content="GAPPPPGRID: the Faithrepreneur competency assessment and growth model. Ten pillars, one standard: where there seems to be a gap, grace fills the grid." />
+  <meta name="theme-color" content="#0b1626" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b1626'/%3E%3Cpath d='M16 5l2.6 7.4H26l-6 4.6 2.3 7.5L16 20l-6.3 4.5L12 17l-6-4.6h7.4z' fill='%23f2b632'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Fraunces:ital,opsz,wght@0,9..144,500;1,9..144,400;1,9..144,500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="is-loading">
+
+  <!-- ============ INTRO SPLASH ============ -->
+  <div id="intro" aria-hidden="true">
+    <div class="intro-inner">
+      <img src="assets/logo.png" alt="Faithrepreneur" class="intro-logo" />
+      <div class="intro-line"></div>
+      <p class="intro-tag">presents</p>
+    </div>
+    <button class="intro-skip" type="button">Enter ↵</button>
+  </div>
+
+  <!-- ============ CHROME ============ -->
+  <div id="progress"></div>
+  <div id="cursor-glow" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <a href="#hero" class="brand"><img src="assets/logo.png" alt="Faithrepreneur" /></a>
+    <nav class="topnav" aria-label="Sections">
+      <a href="#foundation">Foundation</a>
+      <a href="#pillars">Pillars</a>
+      <a href="#scale">Scale</a>
+      <a href="#tiers">Tiers</a>
+      <a href="#assess" class="cta">Self-Assess</a>
+    </nav>
+  </header>
+
+  <nav id="dots" aria-label="Section navigation"></nav>
+
+  <main>
+    <!-- ============ HERO ============ -->
+    <section id="hero" class="hero" data-label="Welcome">
+      <canvas id="particles"></canvas>
+      <div class="hero-content">
+        <span class="eyebrow reveal">Performance &amp; Leadership Framework</span>
+        <h1 class="hero-title" id="heroTitle" aria-label="GAPPPPGRID">GAPPPPGRID</h1>
+        <div class="hero-rule reveal"></div>
+        <p class="hero-sub reveal">Competency Assessment &amp; Growth Model</p>
+        <p class="hero-tagline reveal">Building Excellence through Character, Accountability, and Grace</p>
+        <div class="hero-actions reveal">
+          <a href="#pillars" class="btn btn-gold">Explore the 10 Pillars</a>
+          <a href="#assess" class="btn btn-ghost">Take a Self-Assessment</a>
+        </div>
+      </div>
+      <a href="#foundation" class="scroll-cue" aria-label="Scroll down"><span></span></a>
+    </section>
+
+    <!-- ============ FOUNDATION ============ -->
+    <section id="foundation" class="section foundation" data-label="Foundation">
+      <div class="container two-col">
+        <div>
+          <span class="kicker reveal">Framework Foundation</span>
+          <h2 class="reveal">Every gap is a place<br />where growth begins.</h2>
+
+          <div class="def-card reveal" data-def="gap">
+            <div class="def-head"><span class="def-badge">GAP</span></div>
+            <p>Refers to an unmet need or opportunity — the room for improvement where growth occurs.</p>
+          </div>
+          <div class="def-card reveal" data-def="grid">
+            <div class="def-head"><span class="def-badge">GRID</span></div>
+            <p>A structured framework used to assess, plan, and guide specific entities toward excellence.</p>
+          </div>
+          <blockquote class="verse reveal">
+            <span class="verse-ref">2 Corinthians 12:9</span>
+            <p>“My grace is sufficient for you, for my power is made perfect in weakness.”</p>
+          </blockquote>
+        </div>
+
+        <div class="grid-stage reveal" aria-hidden="true">
+          <div class="grace-grid" id="graceGrid"></div>
+          <p class="grid-caption" id="gridCaption">A gap in the grid…</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PILLAR OVERVIEW ============ -->
+    <section id="pillars" class="section pillars" data-label="10 Pillars">
+      <div class="container">
+        <span class="kicker reveal">10 Evaluation Pillars</span>
+        <h2 class="reveal">The core competencies we measure.</h2>
+        <p class="lead reveal">Measured across management and team performance evaluations. Select any pillar to open it.</p>
+        <div class="pillar-grid" id="pillarGrid"></div>
+      </div>
+    </section>
+
+    <!-- ============ PILLAR EXPLORER ============ -->
+    <section id="explorer" class="section explorer" data-label="Pillar Detail">
+      <div class="container">
+        <div class="explorer-shell reveal">
+          <aside class="explorer-nav" id="explorerNav" role="tablist" aria-label="Pillars"></aside>
+          <article class="explorer-stage" id="explorerStage" aria-live="polite">
+            <div class="stage-bg-num" id="stageNum">01</div>
+            <div class="stage-inner" id="stageInner"></div>
+            <div class="stage-controls">
+              <button type="button" class="round-btn" id="prevPillar" aria-label="Previous pillar">←</button>
+              <div class="stage-progress"><span id="stageBar"></span></div>
+              <button type="button" class="round-btn" id="nextPillar" aria-label="Next pillar">→</button>
+            </div>
+            <p class="stage-hint">Tip: use ← → keys or swipe</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ RATING SCALE ============ -->
+    <section id="scale" class="section scale" data-label="Rating Scale">
+      <div class="container">
+        <span class="kicker reveal">Evaluation Rating Scale</span>
+        <h2 class="reveal">Scored from 1 to 5.</h2>
+        <p class="lead reveal">Evaluations use a standard 1–5 numerical scale, with 5 as the highest possible mark.</p>
+        <div class="scale-row" id="scaleRow"></div>
+        <div class="scale-meter reveal"><span id="scaleFill"></span></div>
+      </div>
+    </section>
+
+    <!-- ============ TIERS ============ -->
+    <section id="tiers" class="section tiers" data-label="Passing Metrics">
+      <div class="container">
+        <span class="kicker reveal">Passing Metrics by Management Tier</span>
+        <h2 class="reveal">The higher you lead, the higher the bar.</h2>
+        <p class="lead reveal">Minimum score required to pass the evaluation at each leadership level.</p>
+        <div class="tier-row" id="tierRow"></div>
+      </div>
+    </section>
+
+    <!-- ============ SELF ASSESSMENT ============ -->
+    <section id="assess" class="section assess" data-label="Self-Assessment">
+      <div class="container">
+        <span class="kicker reveal">Interactive</span>
+        <h2 class="reveal">Find your gap. Fill your grid.</h2>
+        <p class="lead reveal">Rate each pillar from 1 to 5. Your average updates as you go, along with the tiers it meets and the pillar to work on next.</p>
+
+        <div class="assess-shell reveal">
+          <div class="assess-sliders" id="assessSliders"></div>
+          <div class="assess-result">
+            <canvas id="radar" width="520" height="520" aria-label="Radar chart of your pillar ratings"></canvas>
+            <div class="score-box">
+              <div class="score-label">Your average</div>
+              <div class="score-value" id="avgScore">3.0</div>
+              <div class="score-word" id="avgWord">Fair</div>
+            </div>
+            <ul class="tier-checks" id="tierChecks"></ul>
+            <div class="gap-callout" id="gapCallout"></div>
+            <div class="assess-actions">
+              <button type="button" class="btn btn-ghost-dark" id="resetAssess">Reset</button>
+              <button type="button" class="btn btn-gold" id="printAssess">Print / Save PDF</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ARC ============ -->
+    <section id="arc" class="arc" data-label="I Am ARC">
+      <div class="arc-bg" id="arcBg" style="background-image:url('assets/arc.jpg')"></div>
+      <div class="arc-embers" id="embers" aria-hidden="true"></div>
+      <div class="arc-content">
+        <div class="arc-poster reveal" id="arcPoster">
+          <img src="assets/arc.jpg" alt="I am ARC — Achieve. Rise. Conquer." loading="lazy" />
+          <span class="arc-shine" aria-hidden="true"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ MISSION & VISION ============ -->
+    <section id="mission" class="section mission" data-label="Mission & Vision">
+      <div class="container two-col equal">
+        <div class="mv-card reveal">
+          <span class="mv-label">Our Mission</span>
+          <p class="mv-text" data-type="“To courageously identify gaps in people, systems, and understanding. We transform limitations into opportunities, honoring the beauty in imperfection and the power of connection.”"></p>
+        </div>
+        <div class="mv-card vision reveal">
+          <span class="mv-label">Our Vision</span>
+          <p class="mv-text big" data-type="“Where there seems to be a gap, GRACE fills the grid.”"></p>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <img src="assets/logo.png" alt="Faithrepreneur" />
+      <p>GAPPPPGRID · Competency Assessment &amp; Growth Model</p>
+      <p class="small">Character · Accountability · Grace</p>
+    </footer>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
