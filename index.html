@@ -145,6 +145,20 @@
         <p class="lead reveal">Rate each pillar from 1 to 5. Your average updates as you go, along with the tiers it meets and the pillar to work on next.</p>
 
         <div class="assess-shell reveal">
+          <div class="assess-participants">
+            <div class="participant-field">
+              <label for="evaluateeName">Evaluatee name</label>
+              <input id="evaluateeName" type="text" autocomplete="name" placeholder="Enter the person being evaluated" />
+            </div>
+            <div class="participant-field">
+              <label for="evaluatorName">Evaluator name</label>
+              <input id="evaluatorName" type="text" autocomplete="name" placeholder="Enter the evaluator's name" />
+            </div>
+          </div>
+          <div class="assessment-participants-print" aria-label="Assessment participants">
+            <p><strong>Evaluatee:</strong> <span id="printEvaluateeName">Not provided</span></p>
+            <p><strong>Evaluator:</strong> <span id="printEvaluatorName">Not provided</span></p>
+          </div>
           <div class="assess-sliders" id="assessSliders"></div>
           <div class="assess-result">
             <canvas id="radar" width="520" height="520" aria-label="Radar chart of your pillar ratings"></canvas>

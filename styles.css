@@ -359,6 +359,13 @@ h2 {
 .assess { background: linear-gradient(180deg, #142a49, var(--ink)); }
 .assess-shell { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; background: rgba(255,255,255,.03); border: 1px solid var(--line); border-radius: 26px; padding: 36px; }
 @media (max-width: 960px) { .assess-shell { grid-template-columns: 1fr; padding: 22px; } }
+.assess-participants { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.participant-field { display: grid; gap: 7px; }
+.participant-field label { color: #c8d3e3; font-weight: 500; }
+.participant-field input { width: 100%; padding: 12px 14px; border: 1px solid rgba(255,255,255,.2); border-radius: 10px; background: rgba(255,255,255,.05); color: #fff; font: inherit; }
+.participant-field input::placeholder { color: #8597b0; }
+.assessment-participants-print { display: none; }
+@media (max-width: 620px) { .assess-participants { grid-template-columns: 1fr; gap: 14px; } }
 .slider-row { padding: 12px 0; border-bottom: 1px solid var(--line); }
 .slider-row:last-child { border-bottom: none; }
 .slider-top { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 8px; }
@@ -437,6 +444,11 @@ input[type="range"]::-moz-range-thumb { width: 22px; height: 22px; border: none;
   body * { visibility: hidden; }
   #assess, #assess * { visibility: visible; }
   #assess { position: absolute; left: 0; top: 0; width: 100%; background: #fff; padding: 20px; }
+  #assess .assess-shell { display: block; padding: 0; border: 0; background: #fff; }
+  #assess .assess-participants { display: none !important; }
+  #assess .assessment-participants-print { display: block; margin: 0 0 18px; color: #000; }
+  #assess .assessment-participants-print p { margin: 4px 0; }
+  #assess .assess-sliders { break-inside: avoid; }
   #assess h2, #assess .lead, .slider-top label, .score-word, .gap-callout { color: #000 !important; }
   .assess-actions, #cursor-glow, #progress { display: none !important; }
   .reveal { opacity: 1 !important; transform: none !important; }

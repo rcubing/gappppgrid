@@ -431,11 +431,35 @@
      SELF-ASSESSMENT + RADAR
      --------------------------------------------------------- */
   const STORE = "gpg-assessment-v1";
+  const PARTICIPANT_STORE = "gpg-assessment-participants-v1";
   let ratings = PILLARS.map(() => 3);
   try {
     const saved = JSON.parse(localStorage.getItem(STORE) || "null");
     if (Array.isArray(saved) && saved.length === PILLARS.length) ratings = saved.map((v) => Math.min(5, Math.max(1, Number(v) || 3)));
   } catch (_) {}
+  let participants = { evaluatee: "", evaluator: "" };
+  try {
+    const saved = JSON.parse(localStorage.getItem(PARTICIPANT_STORE) || "null");
+    if (saved && typeof saved === "object" && !Array.isArray(saved)) {
+      participants.evaluatee = typeof saved.evaluatee === "string" ? saved.evaluatee : "";
+      participants.evaluator = typeof saved.evaluator === "string" ? saved.evaluator : "";
+    }
+  } catch (_) {}
+
+  const evaluateeName = $("#evaluateeName"), evaluatorName = $("#evaluatorName");
+  const printEvaluateeName = $("#printEvaluateeName"), printEvaluatorName = $("#printEvaluatorName");
+  evaluateeName.value = participants.evaluatee;
+  evaluatorName.value = participants.evaluator;
+  function updateParticipantNames() {
+    participants.evaluatee = evaluateeName.value.trim();
+    participants.evaluator = evaluatorName.value.trim();
+    printEvaluateeName.textContent = participants.evaluatee || "Not provided";
+    printEvaluatorName.textContent = participants.evaluator || "Not provided";
+    try { localStorage.setItem(PARTICIPANT_STORE, JSON.stringify(participants)); } catch (_) {}
+  }
+  evaluateeName.addEventListener("input", updateParticipantNames);
+  evaluatorName.addEventListener("input", updateParticipantNames);
+  updateParticipantNames();
 
   const sliders = $("#assessSliders");
   PILLARS.forEach((p, i) => {
