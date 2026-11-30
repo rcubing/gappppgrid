@@ -364,6 +364,10 @@ h2 {
 .participant-field label { color: #c8d3e3; font-weight: 500; }
 .participant-field input { width: 100%; padding: 12px 14px; border: 1px solid rgba(255,255,255,.2); border-radius: 10px; background: rgba(255,255,255,.05); color: #fff; font: inherit; }
 .participant-field input::placeholder { color: #8597b0; }
+.participant-comments { grid-column: 1 / -1; }
+.participant-field textarea { width: 100%; min-height: 120px; resize: vertical; padding: 12px 14px; border: 1px solid rgba(255,255,255,.2); border-radius: 10px; background: rgba(255,255,255,.05); color: #fff; font: inherit; }
+.participant-field textarea::placeholder { color: #8597b0; }
+.participant-field output { color: #8597b0; font-size: .82rem; text-align: right; }
 .assessment-participants-print { display: none; }
 @media (max-width: 620px) { .assess-participants { grid-template-columns: 1fr; gap: 14px; } }
 .slider-row { padding: 12px 0; border-bottom: 1px solid var(--line); }
@@ -448,6 +452,8 @@ input[type="range"]::-moz-range-thumb { width: 22px; height: 22px; border: none;
   #assess .assess-participants { display: none !important; }
   #assess .assessment-participants-print { display: block; margin: 0 0 18px; color: #000; }
   #assess .assessment-participants-print p { margin: 4px 0; }
+  #assess .assessment-participants-print .print-comments { margin-top: 10px; }
+  #assess #printEvaluatorComments { display: block; white-space: pre-wrap; overflow-wrap: anywhere; }
   #assess .assess-sliders { break-inside: avoid; }
   #assess h2, #assess .lead, .slider-top label, .score-word, .gap-callout { color: #000 !important; }
   .assess-actions, #cursor-glow, #progress { display: none !important; }

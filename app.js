@@ -437,28 +437,36 @@
     const saved = JSON.parse(localStorage.getItem(STORE) || "null");
     if (Array.isArray(saved) && saved.length === PILLARS.length) ratings = saved.map((v) => Math.min(5, Math.max(1, Number(v) || 3)));
   } catch (_) {}
-  let participants = { evaluatee: "", evaluator: "" };
+  let participants = { evaluatee: "", evaluator: "", comments: "" };
   try {
     const saved = JSON.parse(localStorage.getItem(PARTICIPANT_STORE) || "null");
     if (saved && typeof saved === "object" && !Array.isArray(saved)) {
       participants.evaluatee = typeof saved.evaluatee === "string" ? saved.evaluatee : "";
       participants.evaluator = typeof saved.evaluator === "string" ? saved.evaluator : "";
+      participants.comments = typeof saved.comments === "string" ? saved.comments.slice(0, 1000) : "";
     }
   } catch (_) {}
 
   const evaluateeName = $("#evaluateeName"), evaluatorName = $("#evaluatorName");
+  const evaluatorComments = $("#evaluatorComments"), commentCount = $("#commentCount");
   const printEvaluateeName = $("#printEvaluateeName"), printEvaluatorName = $("#printEvaluatorName");
+  const printEvaluatorComments = $("#printEvaluatorComments");
   evaluateeName.value = participants.evaluatee;
   evaluatorName.value = participants.evaluator;
+  evaluatorComments.value = participants.comments;
   function updateParticipantNames() {
     participants.evaluatee = evaluateeName.value.trim();
     participants.evaluator = evaluatorName.value.trim();
+    participants.comments = evaluatorComments.value;
     printEvaluateeName.textContent = participants.evaluatee || "Not provided";
     printEvaluatorName.textContent = participants.evaluator || "Not provided";
+    printEvaluatorComments.textContent = participants.comments || "Not provided";
+    commentCount.textContent = `${evaluatorComments.value.length} / 1000 characters`;
     try { localStorage.setItem(PARTICIPANT_STORE, JSON.stringify(participants)); } catch (_) {}
   }
   evaluateeName.addEventListener("input", updateParticipantNames);
   evaluatorName.addEventListener("input", updateParticipantNames);
+  evaluatorComments.addEventListener("input", updateParticipantNames);
   updateParticipantNames();
 
   const sliders = $("#assessSliders");

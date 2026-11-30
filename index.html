@@ -154,10 +154,16 @@
               <label for="evaluatorName">Evaluator name</label>
               <input id="evaluatorName" type="text" autocomplete="name" placeholder="Enter the evaluator's name" />
             </div>
+            <div class="participant-field participant-comments">
+              <label for="evaluatorComments">Evaluator comments</label>
+              <textarea id="evaluatorComments" maxlength="1000" rows="5" aria-describedby="commentCount" placeholder="Add comments about this assessment (up to 1,000 characters)"></textarea>
+              <output id="commentCount" for="evaluatorComments" aria-live="polite">0 / 1000 characters</output>
+            </div>
           </div>
           <div class="assessment-participants-print" aria-label="Assessment participants">
             <p><strong>Evaluatee:</strong> <span id="printEvaluateeName">Not provided</span></p>
             <p><strong>Evaluator:</strong> <span id="printEvaluatorName">Not provided</span></p>
+            <p class="print-comments"><strong>Evaluator comments:</strong><span id="printEvaluatorComments">Not provided</span></p>
           </div>
           <div class="assess-sliders" id="assessSliders"></div>
           <div class="assess-result">
