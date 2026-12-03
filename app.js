@@ -72,8 +72,8 @@
 
   const TIERS = [
     { level: "Junior Level", name: "Acting / TLs", score: 3.5, desc: "Junior Management Team standard target score." },
-    { level: "Senior Level", name: "Senior Management", score: 4.0, desc: "Target benchmark for Senior Managers (e.g., Bev & Reggie).", featured: true },
-    { level: "Executive Level", name: "Head of Operations", score: 4.5, desc: "Executive target score for Head of Ops (e.g., Eloisa)." }
+    { level: "Senior Level", name: "Senior Management", score: 4.0, desc: "Target benchmark for Senior Managers.", featured: true },
+    { level: "Executive Level", name: "Head of Operations", score: 4.5, desc: "Executive target score for Head of Ops." }
   ];
 
   const icon = (key, extra = "") =>

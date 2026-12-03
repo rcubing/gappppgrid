@@ -445,9 +445,11 @@ input[type="range"]::-moz-range-thumb { width: 22px; height: 22px; border: none;
 
 @media print {
   body { background: #fff; color: #000; }
-  body * { visibility: hidden; }
-  #assess, #assess * { visibility: visible; }
-  #assess { position: absolute; left: 0; top: 0; width: 100%; background: #fff; padding: 20px; }
+  @page { margin: 12mm; }
+  /* Remove (not just hide) everything except the assessment, so it takes no space and adds no blank pages */
+  body > *:not(main), main > *:not(#assess) { display: none !important; }
+  #assess { position: static; width: 100%; background: #fff; padding: 0; }
+  #radar { max-width: 320px; }
   #assess .assess-shell { display: block; padding: 0; border: 0; background: #fff; }
   #assess .assess-participants { display: none !important; }
   #assess .assessment-participants-print { display: block; margin: 0 0 18px; color: #000; }
